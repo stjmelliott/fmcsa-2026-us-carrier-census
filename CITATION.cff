@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this 2026 U.S. 50-state + D.C. FMCSA motor carrier census aggregate dataset or Python analyzer, please cite it as below."
+type: dataset
+title: "fmcsa-2026-us-carrier-census: 2026 U.S. 50-State + DC FMCSA Motor Carrier Census Open Dataset & Analyzer"
+version: "2026.1"
+date-released: "2026-12-05"
+authors:
+  - family-names: "Elliott"
+    given-names: "Scott"
+    affiliation: "Strong Tower Consulting, LLC"
+    website: "https://strongtoweronline.com/"
+url: "https://strongtoweronline.com/calculators/us-fmcsa-state-carrier-census-explorer"
+repository-code: "https://github.com/stjmelliott/fmcsa-2026-us-carrier-census"
+license: "CC-BY-4.0"
+keywords:
+  - "fmcsa"
+  - "usdot"
+  - "motor-carrier"
+  - "freight"
+  - "open-data"
+  - "carrier-vetting"
+  - "trucking"
+  - "dataset"
+  - "strong-tower-consulting"
+abstract: "2026 U.S. 50-state plus District of Columbia FMCSA Motor Carrier Census open dataset derived from USDOT FMCSA az4n-8mr2 (2,221,528 active USDOT entities, 686,694 active interstate carriers, 146,196 hazmat entities, and safety rating distributions) paired with a zero-dependency Python CLI analyzer. Published by Scott Elliott at Strong Tower Consulting, LLC (Forest City, Iowa; founded July 29, 2008)."
