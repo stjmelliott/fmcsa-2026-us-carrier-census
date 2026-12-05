@@ -1,0 +1,563 @@
+{
+  "dataset": "U.S. DOT FMCSA Active Motor Carrier Census Aggregate Statistics by State",
+  "publisher": {
+    "name": "Strong Tower Consulting, LLC",
+    "url": "https://strongtoweronline.com/",
+    "organization_id": "https://strongtoweronline.com/#organization"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "U.S. Department of Transportation / FMCSA Motor Carrier Census Open Data (Dataset ID: az4n-8mr2)",
+  "source_url": "https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2",
+  "api_endpoint": "https://data.transportation.gov/resource/az4n-8mr2.json",
+  "compiled_at_utc": "2026-12-05T05:20:20Z",
+  "methodology_note": "Strictly aggregate counts of active U.S. entities (status_code='A', phy_country='US') and active interstate motor carriers (carrier_operation='A') grouped by physical state and FMCSA safety rating. Contains zero individual carrier records and zero proprietary client data.",
+  "summary_totals": {
+    "us_50_states_dc_active_usdot_entities": 2221528,
+    "us_50_states_dc_active_interstate_carriers": 686694,
+    "us_50_states_dc_active_hazmat_entities": 146196,
+    "all_us_active_interstate_carriers_incl_territories": 686886
+  },
+  "safety_rating_distribution_interstate": [
+    {
+      "safety_rating_code": "UNRATED",
+      "safety_rating_label": "Unrated (No Compliance Review Rating on File)",
+      "active_us_interstate_carriers": 636784,
+      "share_of_active_interstate_pct": 92.71,
+      "snapshot_date_utc": "2026-12-05"
+    },
+    {
+      "safety_rating_code": "S",
+      "safety_rating_label": "Satisfactory",
+      "active_us_interstate_carriers": 39247,
+      "share_of_active_interstate_pct": 5.71,
+      "snapshot_date_utc": "2026-12-05"
+    },
+    {
+      "safety_rating_code": "C",
+      "safety_rating_label": "Conditional",
+      "active_us_interstate_carriers": 10294,
+      "share_of_active_interstate_pct": 1.5,
+      "snapshot_date_utc": "2026-12-05"
+    },
+    {
+      "safety_rating_code": "U",
+      "safety_rating_label": "Unsatisfactory",
+      "active_us_interstate_carriers": 561,
+      "share_of_active_interstate_pct": 0.08,
+      "snapshot_date_utc": "2026-12-05"
+    }
+  ],
+  "state_count": 51,
+  "states": [
+    {
+      "state_code": "CA",
+      "state_name": "California",
+      "active_usdot_entities": 329429,
+      "active_interstate_carriers": 66681,
+      "active_hazmat_entities": 9502,
+      "interstate_share_pct": 20.24,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "TX",
+      "state_name": "Texas",
+      "active_usdot_entities": 195106,
+      "active_interstate_carriers": 57231,
+      "active_hazmat_entities": 10606,
+      "interstate_share_pct": 29.33,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "IL",
+      "state_name": "Illinois",
+      "active_usdot_entities": 56244,
+      "active_interstate_carriers": 35912,
+      "active_hazmat_entities": 4133,
+      "interstate_share_pct": 63.85,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "PA",
+      "state_name": "Pennsylvania",
+      "active_usdot_entities": 83003,
+      "active_interstate_carriers": 34474,
+      "active_hazmat_entities": 8019,
+      "interstate_share_pct": 41.53,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "FL",
+      "state_name": "Florida",
+      "active_usdot_entities": 157870,
+      "active_interstate_carriers": 34168,
+      "active_hazmat_entities": 11078,
+      "interstate_share_pct": 21.64,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "GA",
+      "state_name": "Georgia",
+      "active_usdot_entities": 108306,
+      "active_interstate_carriers": 29595,
+      "active_hazmat_entities": 6658,
+      "interstate_share_pct": 27.33,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "OH",
+      "state_name": "Ohio",
+      "active_usdot_entities": 52379,
+      "active_interstate_carriers": 27357,
+      "active_hazmat_entities": 5525,
+      "interstate_share_pct": 52.23,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "NJ",
+      "state_name": "New Jersey",
+      "active_usdot_entities": 50030,
+      "active_interstate_carriers": 25634,
+      "active_hazmat_entities": 3205,
+      "interstate_share_pct": 51.24,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "NC",
+      "state_name": "North Carolina",
+      "active_usdot_entities": 54404,
+      "active_interstate_carriers": 23564,
+      "active_hazmat_entities": 4041,
+      "interstate_share_pct": 43.31,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "NY",
+      "state_name": "New York",
+      "active_usdot_entities": 130266,
+      "active_interstate_carriers": 20738,
+      "active_hazmat_entities": 6852,
+      "interstate_share_pct": 15.92,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "IN",
+      "state_name": "Indiana",
+      "active_usdot_entities": 47264,
+      "active_interstate_carriers": 19151,
+      "active_hazmat_entities": 3345,
+      "interstate_share_pct": 40.52,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "MD",
+      "state_name": "Maryland",
+      "active_usdot_entities": 44490,
+      "active_interstate_carriers": 18079,
+      "active_hazmat_entities": 4334,
+      "interstate_share_pct": 40.64,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "MN",
+      "state_name": "Minnesota",
+      "active_usdot_entities": 76642,
+      "active_interstate_carriers": 17031,
+      "active_hazmat_entities": 3416,
+      "interstate_share_pct": 22.22,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "VA",
+      "state_name": "Virginia",
+      "active_usdot_entities": 25460,
+      "active_interstate_carriers": 14665,
+      "active_hazmat_entities": 2531,
+      "interstate_share_pct": 57.6,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "MA",
+      "state_name": "Massachusetts",
+      "active_usdot_entities": 40075,
+      "active_interstate_carriers": 14611,
+      "active_hazmat_entities": 3494,
+      "interstate_share_pct": 36.46,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "MI",
+      "state_name": "Michigan",
+      "active_usdot_entities": 78334,
+      "active_interstate_carriers": 14498,
+      "active_hazmat_entities": 3577,
+      "interstate_share_pct": 18.51,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "MO",
+      "state_name": "Missouri",
+      "active_usdot_entities": 26802,
+      "active_interstate_carriers": 14442,
+      "active_hazmat_entities": 3024,
+      "interstate_share_pct": 53.88,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "WA",
+      "state_name": "Washington",
+      "active_usdot_entities": 51230,
+      "active_interstate_carriers": 14198,
+      "active_hazmat_entities": 3350,
+      "interstate_share_pct": 27.71,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "TN",
+      "state_name": "Tennessee",
+      "active_usdot_entities": 25981,
+      "active_interstate_carriers": 13509,
+      "active_hazmat_entities": 2701,
+      "interstate_share_pct": 52.0,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "WI",
+      "state_name": "Wisconsin",
+      "active_usdot_entities": 65824,
+      "active_interstate_carriers": 12413,
+      "active_hazmat_entities": 4817,
+      "interstate_share_pct": 18.86,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "IA",
+      "state_name": "Iowa",
+      "active_usdot_entities": 26857,
+      "active_interstate_carriers": 11326,
+      "active_hazmat_entities": 1751,
+      "interstate_share_pct": 42.17,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "SC",
+      "state_name": "South Carolina",
+      "active_usdot_entities": 25155,
+      "active_interstate_carriers": 10861,
+      "active_hazmat_entities": 2271,
+      "interstate_share_pct": 43.18,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "AL",
+      "state_name": "Alabama",
+      "active_usdot_entities": 35666,
+      "active_interstate_carriers": 10051,
+      "active_hazmat_entities": 2533,
+      "interstate_share_pct": 28.18,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "KY",
+      "state_name": "Kentucky",
+      "active_usdot_entities": 43487,
+      "active_interstate_carriers": 9982,
+      "active_hazmat_entities": 2972,
+      "interstate_share_pct": 22.95,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "AZ",
+      "state_name": "Arizona",
+      "active_usdot_entities": 32086,
+      "active_interstate_carriers": 9649,
+      "active_hazmat_entities": 2247,
+      "interstate_share_pct": 30.07,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "CO",
+      "state_name": "Colorado",
+      "active_usdot_entities": 50734,
+      "active_interstate_carriers": 9407,
+      "active_hazmat_entities": 2806,
+      "interstate_share_pct": 18.54,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "CT",
+      "state_name": "Connecticut",
+      "active_usdot_entities": 21864,
+      "active_interstate_carriers": 8547,
+      "active_hazmat_entities": 2023,
+      "interstate_share_pct": 39.09,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "NE",
+      "state_name": "Nebraska",
+      "active_usdot_entities": 29172,
+      "active_interstate_carriers": 8370,
+      "active_hazmat_entities": 1835,
+      "interstate_share_pct": 28.69,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "KS",
+      "state_name": "Kansas",
+      "active_usdot_entities": 19164,
+      "active_interstate_carriers": 8314,
+      "active_hazmat_entities": 2602,
+      "interstate_share_pct": 43.38,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "OR",
+      "state_name": "Oregon",
+      "active_usdot_entities": 28939,
+      "active_interstate_carriers": 8156,
+      "active_hazmat_entities": 1835,
+      "interstate_share_pct": 28.18,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "OK",
+      "state_name": "Oklahoma",
+      "active_usdot_entities": 27613,
+      "active_interstate_carriers": 7916,
+      "active_hazmat_entities": 1928,
+      "interstate_share_pct": 28.67,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "MS",
+      "state_name": "Mississippi",
+      "active_usdot_entities": 12663,
+      "active_interstate_carriers": 7640,
+      "active_hazmat_entities": 1030,
+      "interstate_share_pct": 60.33,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "UT",
+      "state_name": "Utah",
+      "active_usdot_entities": 24011,
+      "active_interstate_carriers": 6573,
+      "active_hazmat_entities": 2165,
+      "interstate_share_pct": 27.37,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "ID",
+      "state_name": "Idaho",
+      "active_usdot_entities": 13950,
+      "active_interstate_carriers": 6416,
+      "active_hazmat_entities": 1026,
+      "interstate_share_pct": 45.99,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "LA",
+      "state_name": "Louisiana",
+      "active_usdot_entities": 12518,
+      "active_interstate_carriers": 6078,
+      "active_hazmat_entities": 1038,
+      "interstate_share_pct": 48.55,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "AR",
+      "state_name": "Arkansas",
+      "active_usdot_entities": 11094,
+      "active_interstate_carriers": 6060,
+      "active_hazmat_entities": 914,
+      "interstate_share_pct": 54.62,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "NV",
+      "state_name": "Nevada",
+      "active_usdot_entities": 10612,
+      "active_interstate_carriers": 5439,
+      "active_hazmat_entities": 790,
+      "interstate_share_pct": 51.25,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "SD",
+      "state_name": "South Dakota",
+      "active_usdot_entities": 6435,
+      "active_interstate_carriers": 4329,
+      "active_hazmat_entities": 661,
+      "interstate_share_pct": 67.27,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "NH",
+      "state_name": "New Hampshire",
+      "active_usdot_entities": 6169,
+      "active_interstate_carriers": 4196,
+      "active_hazmat_entities": 1140,
+      "interstate_share_pct": 68.02,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "NM",
+      "state_name": "New Mexico",
+      "active_usdot_entities": 11437,
+      "active_interstate_carriers": 4145,
+      "active_hazmat_entities": 761,
+      "interstate_share_pct": 36.24,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "WV",
+      "state_name": "West Virginia",
+      "active_usdot_entities": 11205,
+      "active_interstate_carriers": 3851,
+      "active_hazmat_entities": 1067,
+      "interstate_share_pct": 34.37,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "ND",
+      "state_name": "North Dakota",
+      "active_usdot_entities": 6608,
+      "active_interstate_carriers": 3807,
+      "active_hazmat_entities": 667,
+      "interstate_share_pct": 57.61,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "MT",
+      "state_name": "Montana",
+      "active_usdot_entities": 9051,
+      "active_interstate_carriers": 3351,
+      "active_hazmat_entities": 1387,
+      "interstate_share_pct": 37.02,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "DE",
+      "state_name": "Delaware",
+      "active_usdot_entities": 5082,
+      "active_interstate_carriers": 3288,
+      "active_hazmat_entities": 652,
+      "interstate_share_pct": 64.7,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "RI",
+      "state_name": "Rhode Island",
+      "active_usdot_entities": 4305,
+      "active_interstate_carriers": 2950,
+      "active_hazmat_entities": 559,
+      "interstate_share_pct": 68.52,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "WY",
+      "state_name": "Wyoming",
+      "active_usdot_entities": 6841,
+      "active_interstate_carriers": 2791,
+      "active_hazmat_entities": 779,
+      "interstate_share_pct": 40.8,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "ME",
+      "state_name": "Maine",
+      "active_usdot_entities": 14272,
+      "active_interstate_carriers": 2415,
+      "active_hazmat_entities": 1049,
+      "interstate_share_pct": 16.92,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "VT",
+      "state_name": "Vermont",
+      "active_usdot_entities": 2369,
+      "active_interstate_carriers": 1669,
+      "active_hazmat_entities": 479,
+      "interstate_share_pct": 70.45,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "AK",
+      "state_name": "Alaska",
+      "active_usdot_entities": 6608,
+      "active_interstate_carriers": 437,
+      "active_hazmat_entities": 512,
+      "interstate_share_pct": 6.61,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "DC",
+      "state_name": "District of Columbia",
+      "active_usdot_entities": 861,
+      "active_interstate_carriers": 397,
+      "active_hazmat_entities": 81,
+      "interstate_share_pct": 46.11,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    },
+    {
+      "state_code": "HI",
+      "state_name": "Hawaii",
+      "active_usdot_entities": 5561,
+      "active_interstate_carriers": 332,
+      "active_hazmat_entities": 428,
+      "interstate_share_pct": 5.97,
+      "snapshot_date_utc": "2026-12-05",
+      "source_dataset": "USDOT FMCSA Motor Carrier Census (data.transportation.gov/resource/az4n-8mr2)"
+    }
+  ]
+}

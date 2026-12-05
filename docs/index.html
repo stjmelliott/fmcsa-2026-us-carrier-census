@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 U.S. FMCSA 50-State Motor Carrier Census Open Dataset | Strong Tower Consulting, LLC</title>
+  <meta name="description" content="Explore all 50 U.S. states plus Washington, D.C. in the verified USDOT FMCSA Motor Carrier Census (az4n-8mr2, Dec 5, 2026): 2,221,528 active USDOT entities, 686,694 active interstate carriers, 146,196 hazmat entities, and national safety rating distribution. Curated by Strong Tower Consulting, LLC.">
+  <link rel="canonical" href="https://strongtoweronline.com/calculators/us-fmcsa-state-carrier-census-explorer">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2026 U.S. FMCSA 50-State Motor Carrier Census Open Dataset | Strong Tower Consulting, LLC">
+  <meta property="og:description" content="51-jurisdiction USDOT FMCSA census (2,221,528 active USDOT entities, 686,694 active interstate carriers, 146,196 hazmat entities, 92.71% unrated safety pool) with free CC-BY-4.0 CSV/JSON downloads and Python CLI.">
+  <meta property="og:url" content="https://stjmelliott.github.io/fmcsa-2026-us-carrier-census/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "U.S. DOT FMCSA Active Motor Carrier Census Aggregate Statistics by State (50 States + DC, 2026)",
+    "description": "Verified 51-jurisdiction (50 U.S. states and Washington, D.C.) aggregate snapshot compiled verbatim from the U.S. Department of Transportation FMCSA Company Census File (dataset az4n-8mr2, snapshot 2026-12-05T05:20:20Z). Covers 2,221,528 active U.S. USDOT entities, 686,694 active interstate motor carriers (686,886 including territories), 146,196 active hazmat-flagged entities, state interstate share percentages, and national FMCSA safety rating distribution. Strictly aggregate federal open data with zero individual carrier rows.",
+    "url": "https://strongtoweronline.com/datasets",
+    "mainEntityOfPage": "https://strongtoweronline.com/calculators/us-fmcsa-state-carrier-census-explorer",
+    "isBasedOn": "https://data.transportation.gov/resource/az4n-8mr2.json",
+    "sameAs": [
+      "https://strongtoweronline.com/calculators/us-fmcsa-state-carrier-census-explorer",
+      "https://github.com/stjmelliott/fmcsa-2026-us-carrier-census",
+      "https://stjmelliott.github.io/fmcsa-2026-us-carrier-census/",
+      "https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2"
+    ],
+    "version": "2026.1",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "temporalCoverage": "2026-12-05",
+    "spatialCoverage": {
+      "@type": "Place",
+      "name": "United States (50 States and District of Columbia)"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Scott Elliott",
+      "jobTitle": "Founder & Principal Systems Architect",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Strong Tower Consulting, LLC",
+        "url": "https://strongtoweronline.com/"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Strong Tower Consulting, LLC",
+      "url": "https://strongtoweronline.com/"
+    },
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://strongtoweronline.com/datasets/fmcsa-active-carriers-by-state-aggregate.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://strongtoweronline.com/datasets/fmcsa-active-carriers-by-state-aggregate.json"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://raw.githubusercontent.com/stjmelliott/fmcsa-2026-us-carrier-census/main/fmcsa-active-carriers-by-state-aggregate.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://raw.githubusercontent.com/stjmelliott/fmcsa-2026-us-carrier-census/main/fmcsa-active-carriers-by-state-aggregate.json"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --void: #0c0709;
+      --panel: #150b0f;
+      --panel-2: #1e1116;
+      --line: rgba(255, 236, 240, 0.1);
+      --line-2: rgba(255, 236, 240, 0.18);
+      --maroon: #7a1f2e;
+      --maroon-deep: #4e1019;
+      --maroon-bright: #9e2b40;
+      --line-accent: rgba(178, 70, 90, 0.55);
+      --ink: #f6eff0;
+      --ink-2: #d6cacd;
+      --muted: #a3959a;
+      --accent: #c97483;
+      --sage: #6ee7a0;
+      --amber: #f5c36c;
+      --coral: #f87171;
+      --sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: radial-gradient(1200px 620px at 18% -12%, rgba(122, 31, 46, 0.36), transparent 62%), var(--void);
+      color: var(--ink); font-family: var(--sans); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--ink); text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header.topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(12, 7, 9, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink);
+      letter-spacing: -0.01em; font-size: 0.98rem;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--maroon-bright);
+      box-shadow: 0 0 12px rgba(201, 116, 131, 0.75);
+    }
+    nav.nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.88rem; }
+    nav.nav a { color: var(--ink-2); }
+    nav.nav a:hover { color: var(--ink); }
+
+    .hero { padding: 42px 0 28px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid var(--line-accent);
+      background: rgba(122, 31, 46, 0.22); border-radius: 999px; padding: 5px 12px;
+    }
+    h1 {
+      margin: 14px 0 12px; font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.12; letter-spacing: -0.02em;
+    }
+    .lead { max-width: 78ch; color: var(--ink-2); font-size: 1.03rem; margin: 0 0 20px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      border: 1px solid var(--line-2); color: var(--ink); background: var(--panel-2);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .btn:hover { border-color: var(--accent); background: rgba(122, 31, 46, 0.34); text-decoration: none; }
+    .btn--primary {
+      background: linear-gradient(135deg, var(--maroon-bright), var(--maroon));
+      border-color: var(--line-accent); color: #fff;
+    }
+    .btn--primary:hover { background: linear-gradient(135deg, #b2344c, var(--maroon-bright)); }
+
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .kpi--hero {
+      border-color: var(--line-accent);
+      background: radial-gradient(280px 140px at 100% 0%, rgba(201, 116, 131, 0.24), transparent 70%),
+                  linear-gradient(160deg, rgba(158, 43, 64, 0.26), rgba(12, 7, 9, 0.88));
+    }
+    .kpi-label {
+      display: block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+    }
+    .kpi-val { display: block; font-family: var(--mono); font-size: 1.75rem; font-weight: 700; line-height: 1.15; }
+    .kpi--hero .kpi-val {
+      background: linear-gradient(135deg, #fff 0%, #f3cbd3 52%, var(--accent) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .kpi-sub { display: block; font-size: 0.83rem; color: var(--ink-2); margin-top: 6px; }
+
+    .panel {
+      background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius);
+      padding: 22px; margin-bottom: 22px;
+    }
+    .panel-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .panel-title {
+      margin: 0; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 8px;
+    }
+    .panel-title::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      font-family: var(--mono); font-size: 0.76rem; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--line-2); background: rgba(255, 236, 240, 0.03);
+      color: var(--ink-2); cursor: pointer;
+    }
+    .tab:hover { border-color: var(--accent); color: var(--ink); }
+    .tab.is-active { background: var(--maroon); border-color: var(--accent); color: #fff; }
+
+    .safety-bar {
+      display: flex; height: 22px; border-radius: 999px; overflow: hidden;
+      border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); margin-bottom: 14px;
+    }
+    .sb-unrated { background: linear-gradient(90deg, var(--maroon), var(--maroon-bright)); }
+    .sb-s { background: var(--sage); }
+    .sb-c { background: var(--amber); }
+    .sb-u { background: var(--coral); }
+    .safety-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+    }
+    .safety-card {
+      padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: rgba(12, 7, 9, 0.55);
+    }
+    .safety-card b { font-family: var(--mono); font-size: 1.15rem; display: block; margin-top: 2px; }
+    .safety-card small { color: var(--muted); font-size: 0.8rem; }
+
+    .bars { display: grid; gap: 8px; }
+    .bar-row {
+      display: grid; grid-template-columns: 148px 1fr 94px; gap: 12px; align-items: center;
+      font-size: 0.86rem;
+    }
+    .bar-label { font-family: var(--mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track { height: 14px; border-radius: 999px; background: rgba(255, 236, 240, 0.06); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--maroon), var(--accent)); }
+    .bar-val { font-family: var(--mono); text-align: right; color: var(--ink); font-size: 0.83rem; }
+
+    .cmp-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .field label {
+      display: block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+    }
+    select, input[type="search"] {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--line-2); background: rgba(12, 7, 9, 0.75);
+      color: var(--ink); font-family: var(--sans); font-size: 0.9rem; color-scheme: dark;
+    }
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .cmp-box {
+      border: 1px solid var(--line-2); border-radius: 12px; padding: 16px;
+      background: rgba(12, 7, 9, 0.55);
+    }
+    .cmp-box h3 { margin: 0 0 10px; font-size: 1.08rem; }
+    .cmp-row {
+      display: flex; justify-content: space-between; padding: 6px 0;
+      border-bottom: 1px solid var(--line); font-size: 0.88rem;
+    }
+    .cmp-row:last-child { border-bottom: 0; }
+    .cmp-row span { color: var(--muted); }
+    .cmp-row b { font-family: var(--mono); }
+
+    .table-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .table-tools input[type="search"] { max-width: 320px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    th {
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); background: rgba(122, 31, 46, 0.18); cursor: pointer; user-select: none;
+    }
+    th:hover { color: #fff; }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    td.code { font-family: var(--mono); font-weight: 700; color: var(--accent); }
+    td.hi { color: #fff; font-weight: 700; }
+    tbody tr:hover { background: rgba(201, 116, 131, 0.08); }
+
+    pre.cli {
+      background: rgba(8, 4, 6, 0.86); border: 1px solid var(--line-2); border-radius: 10px;
+      padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 0.82rem; color: var(--ink-2);
+    }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 0 42px; margin-top: 28px;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    footer p { margin: 0 0 10px; max-width: 92ch; }
+    @media (max-width: 640px) {
+      .bar-row { grid-template-columns: 108px 1fr 78px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://strongtoweronline.com/">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Strong Tower Consulting, LLC · FMCSA 2026 Census</span>
+      </a>
+      <nav class="nav" aria-label="Primary links">
+        <a href="https://strongtoweronline.com/calculators/us-fmcsa-state-carrier-census-explorer">Canonical Interactive Explorer</a>
+        <a href="https://strongtoweronline.com/datasets">Open Datasets</a>
+        <a href="https://strongtoweronline.com/calculators">21 Freight Tools</a>
+        <a href="https://github.com/stjmelliott/fmcsa-2026-us-carrier-census">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">USDOT FMCSA Open Data · Dataset az4n-8mr2 · Snapshot 2026-12-05</span>
+      <h1>2026 U.S. FMCSA 50-State Motor Carrier Census Open Dataset</h1>
+      <p class="lead">
+        Verified 51-jurisdiction (50 states + Washington, D.C.) aggregate snapshot of active U.S. motor carriers,
+        USDOT registrants, hazardous-materials entities, and national FMCSA safety ratings. Compiled verbatim from
+        <a href="https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2">USDOT Open Data (<code>az4n-8mr2</code>)</a>
+        and curated under CC-BY-4.0 by <a href="https://strongtoweronline.com/">Strong Tower Consulting, LLC</a> (Forest City, Iowa · Est. 2008).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="https://strongtoweronline.com/calculators/us-fmcsa-state-carrier-census-explorer">Open Full Canonical Explorer &rarr;</a>
+        <a class="btn" href="https://strongtoweronline.com/datasets">Strong Tower Open Datasets Hub</a>
+        <a class="btn" href="https://raw.githubusercontent.com/stjmelliott/fmcsa-2026-us-carrier-census/main/fmcsa-active-carriers-by-state-aggregate.csv">Download CSV (51 Rows)</a>
+        <a class="btn" href="https://raw.githubusercontent.com/stjmelliott/fmcsa-2026-us-carrier-census/main/fmcsa-active-carriers-by-state-aggregate.json">Download JSON</a>
+        <a class="btn" href="https://github.com/stjmelliott/fmcsa-2026-us-carrier-census/releases/tag/v2026.1">Release v2026.1</a>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi kpi--hero">
+          <span class="kpi-label">Active Interstate Carriers</span>
+          <b class="kpi-val">686,694</b>
+          <span class="kpi-sub">30.91% of active U.S. USDOT entities (686,886 incl. territories)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Active USDOT Entities</span>
+          <b class="kpi-val">2,221,528</b>
+          <span class="kpi-sub">50 states + DC (<code>status_code='A'</code>, <code>phy_country='US'</code>)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Active Hazmat Entities</span>
+          <b class="kpi-val">146,196</b>
+          <span class="kpi-sub">6.58% of active USDOT entities (<code>hm_ind='Y'</code>)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Unrated Interstate Pool</span>
+          <b class="kpi-val">92.71%</b>
+          <span class="kpi-sub">636,784 of 686,886 active U.S. interstate carriers</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="safety-heading">
+      <div class="panel-head">
+        <h2 class="panel-title" id="safety-heading">National FMCSA Safety Rating Distribution (686,886 Active U.S. Interstate Carriers)</h2>
+      </div>
+      <div class="safety-bar" role="img" aria-label="92.71% Unrated, 5.71% Satisfactory, 1.50% Conditional, 0.08% Unsatisfactory">
+        <div class="sb-unrated" style="width:92.71%" title="Unrated: 636,784 (92.71%)"></div>
+        <div class="sb-s" style="width:5.71%" title="Satisfactory: 39,247 (5.71%)"></div>
+        <div class="sb-c" style="width:1.50%" title="Conditional: 10,294 (1.50%)"></div>
+        <div class="sb-u" style="width:0.35%;min-width:4px" title="Unsatisfactory: 561 (0.08%)"></div>
+      </div>
+      <div class="safety-grid">
+        <div class="safety-card"><small>UNRATED · No Compliance Review Rating</small><b>636,784 (92.71%)</b></div>
+        <div class="safety-card"><small>S · Satisfactory</small><b>39,247 (5.71%)</b></div>
+        <div class="safety-card"><small>C · Conditional</small><b>10,294 (1.50%)</b></div>
+        <div class="safety-card"><small>U · Unsatisfactory</small><b>561 (0.08%)</b></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="chart-heading">
+      <div class="panel-head">
+        <h2 class="panel-title" id="chart-heading">Top 15 Jurisdictions</h2>
+        <div class="tabs" id="metric-tabs" role="tablist">
+          <button class="tab is-active" type="button" data-metric="interstate">Interstate Carriers</button>
+          <button class="tab" type="button" data-metric="usdot">USDOT Entities</button>
+          <button class="tab" type="button" data-metric="hazmat">Hazmat Entities</button>
+          <button class="tab" type="button" data-metric="share">Interstate Share %</button>
+        </div>
+      </div>
+      <div class="bars" id="top-bars"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="cmp-heading">
+      <div class="panel-head">
+        <h2 class="panel-title" id="cmp-heading">Side-by-Side State Comparator</h2>
+      </div>
+      <div class="cmp-controls">
+        <div class="field"><label for="cmp-a">Jurisdiction A</label><select id="cmp-a"></select></div>
+        <div class="field"><label for="cmp-b">Jurisdiction B</label><select id="cmp-b"></select></div>
+      </div>
+      <div class="cmp-grid" id="cmp-out"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="table-heading">
+      <div class="panel-head">
+        <h2 class="panel-title" id="table-heading">Complete 51-Jurisdiction Census Table (Click Any Header to Sort)</h2>
+      </div>
+      <div class="table-tools">
+        <input id="search-box" type="search" placeholder="Filter by state name or code (e.g. Iowa, TX, IL)..." aria-label="Filter jurisdictions">
+        <span id="row-count" style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);">Showing 51 of 51 jurisdictions</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="num" data-sort="rank">Rank</th>
+              <th data-sort="code">ST</th>
+              <th data-sort="name">Jurisdiction</th>
+              <th class="num" data-sort="usdot">USDOT Entities</th>
+              <th class="num" data-sort="interstate">Interstate Carriers</th>
+              <th class="num" data-sort="hazmat">Hazmat Entities</th>
+              <th class="num" data-sort="share">Interstate %</th>
+              <th class="num" data-sort="usShare">U.S. Share %</th>
+            </tr>
+          </thead>
+          <tbody id="census-tbody">
+            <tr><td class="num">1</td><td class="code">CA</td><td>California</td><td class="num">329,429</td><td class="num hi">66,681</td><td class="num">9,502</td><td class="num">20.24%</td><td class="num">9.71%</td></tr>
+            <tr><td class="num">2</td><td class="code">TX</td><td>Texas</td><td class="num">195,106</td><td class="num hi">57,231</td><td class="num">10,606</td><td class="num">29.33%</td><td class="num">8.33%</td></tr>
+            <tr><td class="num">3</td><td class="code">IL</td><td>Illinois</td><td class="num">56,244</td><td class="num hi">35,912</td><td class="num">4,133</td><td class="num">63.85%</td><td class="num">5.23%</td></tr>
+            <tr><td class="num">4</td><td class="code">PA</td><td>Pennsylvania</td><td class="num">83,003</td><td class="num hi">34,474</td><td class="num">8,019</td><td class="num">41.53%</td><td class="num">5.02%</td></tr>
+            <tr><td class="num">5</td><td class="code">FL</td><td>Florida</td><td class="num">157,870</td><td class="num hi">34,168</td><td class="num">11,078</td><td class="num">21.64%</td><td class="num">4.98%</td></tr>
+            <tr><td class="num">6</td><td class="code">GA</td><td>Georgia</td><td class="num">108,306</td><td class="num hi">29,595</td><td class="num">6,658</td><td class="num">27.33%</td><td class="num">4.31%</td></tr>
+            <tr><td class="num">7</td><td class="code">OH</td><td>Ohio</td><td class="num">52,379</td><td class="num hi">27,357</td><td class="num">5,525</td><td class="num">52.23%</td><td class="num">3.98%</td></tr>
+            <tr><td class="num">8</td><td class="code">NJ</td><td>New Jersey</td><td class="num">50,030</td><td class="num hi">25,634</td><td class="num">3,205</td><td class="num">51.24%</td><td class="num">3.73%</td></tr>
+            <tr><td class="num">9</td><td class="code">NC</td><td>North Carolina</td><td class="num">54,404</td><td class="num hi">23,564</td><td class="num">4,041</td><td class="num">43.31%</td><td class="num">3.43%</td></tr>
+            <tr><td class="num">10</td><td class="code">NY</td><td>New York</td><td class="num">130,266</td><td class="num hi">20,738</td><td class="num">6,852</td><td class="num">15.92%</td><td class="num">3.02%</td></tr>
+            <tr><td class="num">11</td><td class="code">IN</td><td>Indiana</td><td class="num">47,264</td><td class="num hi">19,151</td><td class="num">3,345</td><td class="num">40.52%</td><td class="num">2.79%</td></tr>
+            <tr><td class="num">12</td><td class="code">MD</td><td>Maryland</td><td class="num">44,490</td><td class="num hi">18,079</td><td class="num">4,334</td><td class="num">40.64%</td><td class="num">2.63%</td></tr>
+            <tr><td class="num">13</td><td class="code">MN</td><td>Minnesota</td><td class="num">76,642</td><td class="num hi">17,031</td><td class="num">3,416</td><td class="num">22.22%</td><td class="num">2.48%</td></tr>
+            <tr><td class="num">14</td><td class="code">VA</td><td>Virginia</td><td class="num">25,460</td><td class="num hi">14,665</td><td class="num">2,531</td><td class="num">57.60%</td><td class="num">2.14%</td></tr>
+            <tr><td class="num">15</td><td class="code">MA</td><td>Massachusetts</td><td class="num">40,075</td><td class="num hi">14,611</td><td class="num">3,494</td><td class="num">36.46%</td><td class="num">2.13%</td></tr>
+            <tr><td class="num">16</td><td class="code">MI</td><td>Michigan</td><td class="num">78,334</td><td class="num hi">14,498</td><td class="num">3,577</td><td class="num">18.51%</td><td class="num">2.11%</td></tr>
+            <tr><td class="num">17</td><td class="code">MO</td><td>Missouri</td><td class="num">26,802</td><td class="num hi">14,442</td><td class="num">3,024</td><td class="num">53.88%</td><td class="num">2.10%</td></tr>
+            <tr><td class="num">18</td><td class="code">WA</td><td>Washington</td><td class="num">51,230</td><td class="num hi">14,198</td><td class="num">3,350</td><td class="num">27.71%</td><td class="num">2.07%</td></tr>
+            <tr><td class="num">19</td><td class="code">TN</td><td>Tennessee</td><td class="num">25,981</td><td class="num hi">13,509</td><td class="num">2,701</td><td class="num">52.00%</td><td class="num">1.97%</td></tr>
+            <tr><td class="num">20</td><td class="code">WI</td><td>Wisconsin</td><td class="num">65,824</td><td class="num hi">12,413</td><td class="num">4,817</td><td class="num">18.86%</td><td class="num">1.81%</td></tr>
+            <tr><td class="num">21</td><td class="code">IA</td><td>Iowa</td><td class="num">26,857</td><td class="num hi">11,326</td><td class="num">1,751</td><td class="num">42.17%</td><td class="num">1.65%</td></tr>
+            <tr><td class="num">22</td><td class="code">SC</td><td>South Carolina</td><td class="num">25,155</td><td class="num hi">10,861</td><td class="num">2,271</td><td class="num">43.18%</td><td class="num">1.58%</td></tr>
+            <tr><td class="num">23</td><td class="code">AL</td><td>Alabama</td><td class="num">35,666</td><td class="num hi">10,051</td><td class="num">2,533</td><td class="num">28.18%</td><td class="num">1.46%</td></tr>
+            <tr><td class="num">24</td><td class="code">KY</td><td>Kentucky</td><td class="num">43,487</td><td class="num hi">9,982</td><td class="num">2,972</td><td class="num">22.95%</td><td class="num">1.45%</td></tr>
+            <tr><td class="num">25</td><td class="code">AZ</td><td>Arizona</td><td class="num">32,086</td><td class="num hi">9,649</td><td class="num">2,247</td><td class="num">30.07%</td><td class="num">1.41%</td></tr>
+            <tr><td class="num">26</td><td class="code">CO</td><td>Colorado</td><td class="num">50,734</td><td class="num hi">9,407</td><td class="num">2,806</td><td class="num">18.54%</td><td class="num">1.37%</td></tr>
+            <tr><td class="num">27</td><td class="code">CT</td><td>Connecticut</td><td class="num">21,864</td><td class="num hi">8,547</td><td class="num">2,023</td><td class="num">39.09%</td><td class="num">1.24%</td></tr>
+            <tr><td class="num">28</td><td class="code">NE</td><td>Nebraska</td><td class="num">29,172</td><td class="num hi">8,370</td><td class="num">1,835</td><td class="num">28.69%</td><td class="num">1.22%</td></tr>
+            <tr><td class="num">29</td><td class="code">KS</td><td>Kansas</td><td class="num">19,164</td><td class="num hi">8,314</td><td class="num">2,602</td><td class="num">43.38%</td><td class="num">1.21%</td></tr>
+            <tr><td class="num">30</td><td class="code">OR</td><td>Oregon</td><td class="num">28,939</td><td class="num hi">8,156</td><td class="num">1,835</td><td class="num">28.18%</td><td class="num">1.19%</td></tr>
+            <tr><td class="num">31</td><td class="code">OK</td><td>Oklahoma</td><td class="num">27,613</td><td class="num hi">7,916</td><td class="num">1,928</td><td class="num">28.67%</td><td class="num">1.15%</td></tr>
+            <tr><td class="num">32</td><td class="code">MS</td><td>Mississippi</td><td class="num">12,663</td><td class="num hi">7,640</td><td class="num">1,030</td><td class="num">60.33%</td><td class="num">1.11%</td></tr>
+            <tr><td class="num">33</td><td class="code">UT</td><td>Utah</td><td class="num">24,011</td><td class="num hi">6,573</td><td class="num">2,165</td><td class="num">27.37%</td><td class="num">0.96%</td></tr>
+            <tr><td class="num">34</td><td class="code">ID</td><td>Idaho</td><td class="num">13,950</td><td class="num hi">6,416</td><td class="num">1,026</td><td class="num">45.99%</td><td class="num">0.93%</td></tr>
+            <tr><td class="num">35</td><td class="code">LA</td><td>Louisiana</td><td class="num">12,518</td><td class="num hi">6,078</td><td class="num">1,038</td><td class="num">48.55%</td><td class="num">0.89%</td></tr>
+            <tr><td class="num">36</td><td class="code">AR</td><td>Arkansas</td><td class="num">11,094</td><td class="num hi">6,060</td><td class="num">914</td><td class="num">54.62%</td><td class="num">0.88%</td></tr>
+            <tr><td class="num">37</td><td class="code">NV</td><td>Nevada</td><td class="num">10,612</td><td class="num hi">5,439</td><td class="num">790</td><td class="num">51.25%</td><td class="num">0.79%</td></tr>
+            <tr><td class="num">38</td><td class="code">SD</td><td>South Dakota</td><td class="num">6,435</td><td class="num hi">4,329</td><td class="num">661</td><td class="num">67.27%</td><td class="num">0.63%</td></tr>
+            <tr><td class="num">39</td><td class="code">NH</td><td>New Hampshire</td><td class="num">6,169</td><td class="num hi">4,196</td><td class="num">1,140</td><td class="num">68.02%</td><td class="num">0.61%</td></tr>
+            <tr><td class="num">40</td><td class="code">NM</td><td>New Mexico</td><td class="num">11,437</td><td class="num hi">4,145</td><td class="num">761</td><td class="num">36.24%</td><td class="num">0.60%</td></tr>
+            <tr><td class="num">41</td><td class="code">WV</td><td>West Virginia</td><td class="num">11,205</td><td class="num hi">3,851</td><td class="num">1,067</td><td class="num">34.37%</td><td class="num">0.56%</td></tr>
+            <tr><td class="num">42</td><td class="code">ND</td><td>North Dakota</td><td class="num">6,608</td><td class="num hi">3,807</td><td class="num">667</td><td class="num">57.61%</td><td class="num">0.55%</td></tr>
+            <tr><td class="num">43</td><td class="code">MT</td><td>Montana</td><td class="num">9,051</td><td class="num hi">3,351</td><td class="num">1,387</td><td class="num">37.02%</td><td class="num">0.49%</td></tr>
+            <tr><td class="num">44</td><td class="code">DE</td><td>Delaware</td><td class="num">5,082</td><td class="num hi">3,288</td><td class="num">652</td><td class="num">64.70%</td><td class="num">0.48%</td></tr>
+            <tr><td class="num">45</td><td class="code">RI</td><td>Rhode Island</td><td class="num">4,305</td><td class="num hi">2,950</td><td class="num">559</td><td class="num">68.52%</td><td class="num">0.43%</td></tr>
+            <tr><td class="num">46</td><td class="code">WY</td><td>Wyoming</td><td class="num">6,841</td><td class="num hi">2,791</td><td class="num">779</td><td class="num">40.80%</td><td class="num">0.41%</td></tr>
+            <tr><td class="num">47</td><td class="code">ME</td><td>Maine</td><td class="num">14,272</td><td class="num hi">2,415</td><td class="num">1,049</td><td class="num">16.92%</td><td class="num">0.35%</td></tr>
+            <tr><td class="num">48</td><td class="code">VT</td><td>Vermont</td><td class="num">2,369</td><td class="num hi">1,669</td><td class="num">479</td><td class="num">70.45%</td><td class="num">0.24%</td></tr>
+            <tr><td class="num">49</td><td class="code">AK</td><td>Alaska</td><td class="num">6,608</td><td class="num hi">437</td><td class="num">512</td><td class="num">6.61%</td><td class="num">0.06%</td></tr>
+            <tr><td class="num">50</td><td class="code">DC</td><td>District of Columbia</td><td class="num">861</td><td class="num hi">397</td><td class="num">81</td><td class="num">46.11%</td><td class="num">0.06%</td></tr>
+            <tr><td class="num">51</td><td class="code">HI</td><td>Hawaii</td><td class="num">5,561</td><td class="num hi">332</td><td class="num">428</td><td class="num">5.97%</td><td class="num">0.05%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="cli-heading">
+      <div class="panel-head">
+        <h2 class="panel-title" id="cli-heading">Zero-Dependency Python Analysis CLI</h2>
+      </div>
+      <pre class="cli">git clone https://github.com/stjmelliott/fmcsa-2026-us-carrier-census.git
+cd fmcsa-2026-us-carrier-census
+python analyze_census.py --verify
+python analyze_census.py --state IA,IL,TX,CA
+python analyze_census.py --sort share --top 15</pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        <strong>Published by <a href="https://strongtoweronline.com/">Strong Tower Consulting, LLC</a></strong> (Forest City, Iowa · Minnesota Business File <code>2948628-2</code> · Operating since 2008).
+        Canonical interactive explorer: <a href="https://strongtoweronline.com/calculators/us-fmcsa-state-carrier-census-explorer">strongtoweronline.com/calculators/us-fmcsa-state-carrier-census-explorer</a> ·
+        Open datasets hub: <a href="https://strongtoweronline.com/datasets">strongtoweronline.com/datasets</a> ·
+        All calculators: <a href="https://strongtoweronline.com/calculators">strongtoweronline.com/calculators</a>.
+      </p>
+      <p>
+        Curation license: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Underlying federal data: U.S. Department of Transportation / FMCSA Company Census File (<code>az4n-8mr2</code>, Public Domain under 17 U.S.C. &sect; 105). Strictly aggregate counts—zero individual carrier records and zero proprietary client data.
+      </p>
+      <p>
+        <em>Entity Disambiguation: Strong Tower Consulting, LLC and Exspeedite LLC are separate legal entities affiliated under common ownership (part of the same company, separate EINs), operating since 2008. Consulting engagements with Strong Tower Consulting, LLC are vendor-neutral and never require licensing or purchasing software.</em>
+      </p>
+    </div>
+  </footer>
+
+  <script id="census-data" type="application/json">{"compiled_at_utc":"2026-12-05T05:20:20Z","summary_totals":{"us_50_states_dc_active_usdot_entities":2221528,"us_50_states_dc_active_interstate_carriers":686694,"us_50_states_dc_active_hazmat_entities":146196,"all_us_active_interstate_carriers_incl_territories":686886},"safety_rating_distribution_interstate":[{"safety_rating_code":"UNRATED","safety_rating_label":"Unrated (No Compliance Review Rating on File)","active_us_interstate_carriers":636784,"share_of_active_interstate_pct":92.71,"snapshot_date_utc":"2026-12-05"},{"safety_rating_code":"S","safety_rating_label":"Satisfactory","active_us_interstate_carriers":39247,"share_of_active_interstate_pct":5.71,"snapshot_date_utc":"2026-12-05"},{"safety_rating_code":"C","safety_rating_label":"Conditional","active_us_interstate_carriers":10294,"share_of_active_interstate_pct":1.5,"snapshot_date_utc":"2026-12-05"},{"safety_rating_code":"U","safety_rating_label":"Unsatisfactory","active_us_interstate_carriers":561,"share_of_active_interstate_pct":0.08,"snapshot_date_utc":"2026-12-05"}],"states":[{"code":"CA","name":"California","usdot":329429,"interstate":66681,"hazmat":9502,"share":20.24},{"code":"TX","name":"Texas","usdot":195106,"interstate":57231,"hazmat":10606,"share":29.33},{"code":"IL","name":"Illinois","usdot":56244,"interstate":35912,"hazmat":4133,"share":63.85},{"code":"PA","name":"Pennsylvania","usdot":83003,"interstate":34474,"hazmat":8019,"share":41.53},{"code":"FL","name":"Florida","usdot":157870,"interstate":34168,"hazmat":11078,"share":21.64},{"code":"GA","name":"Georgia","usdot":108306,"interstate":29595,"hazmat":6658,"share":27.33},{"code":"OH","name":"Ohio","usdot":52379,"interstate":27357,"hazmat":5525,"share":52.23},{"code":"NJ","name":"New Jersey","usdot":50030,"interstate":25634,"hazmat":3205,"share":51.24},{"code":"NC","name":"North Carolina","usdot":54404,"interstate":23564,"hazmat":4041,"share":43.31},{"code":"NY","name":"New York","usdot":130266,"interstate":20738,"hazmat":6852,"share":15.92},{"code":"IN","name":"Indiana","usdot":47264,"interstate":19151,"hazmat":3345,"share":40.52},{"code":"MD","name":"Maryland","usdot":44490,"interstate":18079,"hazmat":4334,"share":40.64},{"code":"MN","name":"Minnesota","usdot":76642,"interstate":17031,"hazmat":3416,"share":22.22},{"code":"VA","name":"Virginia","usdot":25460,"interstate":14665,"hazmat":2531,"share":57.6},{"code":"MA","name":"Massachusetts","usdot":40075,"interstate":14611,"hazmat":3494,"share":36.46},{"code":"MI","name":"Michigan","usdot":78334,"interstate":14498,"hazmat":3577,"share":18.51},{"code":"MO","name":"Missouri","usdot":26802,"interstate":14442,"hazmat":3024,"share":53.88},{"code":"WA","name":"Washington","usdot":51230,"interstate":14198,"hazmat":3350,"share":27.71},{"code":"TN","name":"Tennessee","usdot":25981,"interstate":13509,"hazmat":2701,"share":52.0},{"code":"WI","name":"Wisconsin","usdot":65824,"interstate":12413,"hazmat":4817,"share":18.86},{"code":"IA","name":"Iowa","usdot":26857,"interstate":11326,"hazmat":1751,"share":42.17},{"code":"SC","name":"South Carolina","usdot":25155,"interstate":10861,"hazmat":2271,"share":43.18},{"code":"AL","name":"Alabama","usdot":35666,"interstate":10051,"hazmat":2533,"share":28.18},{"code":"KY","name":"Kentucky","usdot":43487,"interstate":9982,"hazmat":2972,"share":22.95},{"code":"AZ","name":"Arizona","usdot":32086,"interstate":9649,"hazmat":2247,"share":30.07},{"code":"CO","name":"Colorado","usdot":50734,"interstate":9407,"hazmat":2806,"share":18.54},{"code":"CT","name":"Connecticut","usdot":21864,"interstate":8547,"hazmat":2023,"share":39.09},{"code":"NE","name":"Nebraska","usdot":29172,"interstate":8370,"hazmat":1835,"share":28.69},{"code":"KS","name":"Kansas","usdot":19164,"interstate":8314,"hazmat":2602,"share":43.38},{"code":"OR","name":"Oregon","usdot":28939,"interstate":8156,"hazmat":1835,"share":28.18},{"code":"OK","name":"Oklahoma","usdot":27613,"interstate":7916,"hazmat":1928,"share":28.67},{"code":"MS","name":"Mississippi","usdot":12663,"interstate":7640,"hazmat":1030,"share":60.33},{"code":"UT","name":"Utah","usdot":24011,"interstate":6573,"hazmat":2165,"share":27.37},{"code":"ID","name":"Idaho","usdot":13950,"interstate":6416,"hazmat":1026,"share":45.99},{"code":"LA","name":"Louisiana","usdot":12518,"interstate":6078,"hazmat":1038,"share":48.55},{"code":"AR","name":"Arkansas","usdot":11094,"interstate":6060,"hazmat":914,"share":54.62},{"code":"NV","name":"Nevada","usdot":10612,"interstate":5439,"hazmat":790,"share":51.25},{"code":"SD","name":"South Dakota","usdot":6435,"interstate":4329,"hazmat":661,"share":67.27},{"code":"NH","name":"New Hampshire","usdot":6169,"interstate":4196,"hazmat":1140,"share":68.02},{"code":"NM","name":"New Mexico","usdot":11437,"interstate":4145,"hazmat":761,"share":36.24},{"code":"WV","name":"West Virginia","usdot":11205,"interstate":3851,"hazmat":1067,"share":34.37},{"code":"ND","name":"North Dakota","usdot":6608,"interstate":3807,"hazmat":667,"share":57.61},{"code":"MT","name":"Montana","usdot":9051,"interstate":3351,"hazmat":1387,"share":37.02},{"code":"DE","name":"Delaware","usdot":5082,"interstate":3288,"hazmat":652,"share":64.7},{"code":"RI","name":"Rhode Island","usdot":4305,"interstate":2950,"hazmat":559,"share":68.52},{"code":"WY","name":"Wyoming","usdot":6841,"interstate":2791,"hazmat":779,"share":40.8},{"code":"ME","name":"Maine","usdot":14272,"interstate":2415,"hazmat":1049,"share":16.92},{"code":"VT","name":"Vermont","usdot":2369,"interstate":1669,"hazmat":479,"share":70.45},{"code":"AK","name":"Alaska","usdot":6608,"interstate":437,"hazmat":512,"share":6.61},{"code":"DC","name":"District of Columbia","usdot":861,"interstate":397,"hazmat":81,"share":46.11},{"code":"HI","name":"Hawaii","usdot":5561,"interstate":332,"hazmat":428,"share":5.97}]}</script>
+  <script>
+  (function () {
+    var data = JSON.parse(document.getElementById("census-data").textContent);
+    var totalInter = data.summary_totals.us_50_states_dc_active_interstate_carriers;
+    var rows = data.states.map(function (s, idx) {
+      return {
+        rank: idx + 1,
+        code: s.code,
+        name: s.name,
+        usdot: s.usdot,
+        interstate: s.interstate,
+        hazmat: s.hazmat,
+        share: s.share,
+        usShare: Number((s.interstate / totalInter * 100).toFixed(2))
+      };
+    });
+
+    function fmt(n) { return Number(n).toLocaleString("en-US"); }
+
+    var currentMetric = "interstate";
+    function renderBars(metric) {
+      currentMetric = metric;
+      var sorted = rows.slice().sort(function (a, b) { return b[metric] - a[metric]; }).slice(0, 15);
+      var maxVal = sorted[0][metric] || 1;
+      var html = sorted.map(function (r) {
+        var pct = (r[metric] / maxVal * 100).toFixed(2);
+        var valStr = metric === "share" ? r[metric].toFixed(2) + "%" : fmt(r[metric]);
+        return '<div class="bar-row"><div class="bar-label">' + r.code + ' · ' + r.name +
+          '</div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+          '<div class="bar-val">' + valStr + '</div></div>';
+      }).join("");
+      document.getElementById("top-bars").innerHTML = html;
+    }
+
+    document.getElementById("metric-tabs").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-metric]");
+      if (!btn) return;
+      document.querySelectorAll("#metric-tabs .tab").forEach(function (b) { b.classList.remove("is-active"); });
+      btn.classList.add("is-active");
+      renderBars(btn.getAttribute("data-metric"));
+    });
+
+    var selA = document.getElementById("cmp-a");
+    var selB = document.getElementById("cmp-b");
+    rows.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (r) {
+      selA.add(new Option(r.name + " (" + r.code + ")", r.code));
+      selB.add(new Option(r.name + " (" + r.code + ")", r.code));
+    });
+    selA.value = "CA";
+    selB.value = "IA";
+
+    function renderCompare() {
+      var a = rows.find(function (r) { return r.code === selA.value; });
+      var b = rows.find(function (r) { return r.code === selB.value; });
+      document.getElementById("cmp-out").innerHTML = [a, b].map(function (r) {
+        return '<div class="cmp-box"><h3>' + r.name + ' (' + r.code + ') · Rank #' + r.rank + '</h3>' +
+          '<div class="cmp-row"><span>Active USDOT Entities</span><b>' + fmt(r.usdot) + '</b></div>' +
+          '<div class="cmp-row"><span>Active Interstate Carriers</span><b>' + fmt(r.interstate) + '</b></div>' +
+          '<div class="cmp-row"><span>Active Hazmat Entities</span><b>' + fmt(r.hazmat) + '</b></div>' +
+          '<div class="cmp-row"><span>State Interstate Share</span><b>' + r.share.toFixed(2) + '%</b></div>' +
+          '<div class="cmp-row"><span>Share of U.S. Interstate Pool</span><b>' + r.usShare.toFixed(2) + '%</b></div></div>';
+      }).join("");
+    }
+    selA.addEventListener("change", renderCompare);
+    selB.addEventListener("change", renderCompare);
+
+    var sortKey = "interstate";
+    var sortAsc = false;
+    var filterText = "";
+    function renderTable() {
+      var q = filterText.trim().toLowerCase();
+      var list = rows.filter(function (r) {
+        return !q || r.name.toLowerCase().indexOf(q) !== -1 || r.code.toLowerCase().indexOf(q) !== -1;
+      }).sort(function (a, b) {
+        var av = a[sortKey], bv = b[sortKey];
+        if (typeof av === "string") return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+        return sortAsc ? av - bv : bv - av;
+      });
+      document.getElementById("row-count").textContent = "Showing " + list.length + " of " + rows.length + " jurisdictions";
+      document.getElementById("census-tbody").innerHTML = list.map(function (r) {
+        return '<tr><td class="num">' + r.rank + '</td><td class="code">' + r.code + '</td><td>' + r.name +
+          '</td><td class="num">' + fmt(r.usdot) + '</td><td class="num hi">' + fmt(r.interstate) +
+          '</td><td class="num">' + fmt(r.hazmat) + '</td><td class="num">' + r.share.toFixed(2) +
+          '%</td><td class="num">' + r.usShare.toFixed(2) + '%</td></tr>';
+      }).join("");
+    }
+
+    document.getElementById("search-box").addEventListener("input", function (e) {
+      filterText = e.target.value;
+      renderTable();
+    });
+    document.querySelectorAll("th[data-sort]").forEach(function (th) {
+      th.addEventListener("click", function () {
+        var k = th.getAttribute("data-sort");
+        if (sortKey === k) { sortAsc = !sortAsc; } else { sortKey = k; sortAsc = (k === "code" || k === "name" || k === "rank"); }
+        renderTable();
+      });
+    });
+
+    renderBars(currentMetric);
+    renderCompare();
+    renderTable();
+  })();
+  </script>
+</body>
+</html>
